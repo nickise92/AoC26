@@ -1,5 +1,4 @@
-// Template per src/bin/dayXX.rs
-//
+// DayXX.rs template
 use std::fs;
 
 fn part1(input: &str) -> usize {
@@ -29,11 +28,7 @@ fn main() {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = "\
-    row 1
-    row 2
-    row 3
-    ";
+    const EXAMPLE: &str = include_str!("../../inputs/day01_example.txt");
 
     #[test]
     fn test_part1() {

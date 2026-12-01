@@ -76,8 +76,6 @@ fn part2(input: &str) -> i32 {
 
 fn main() {
     let input = fs::read_to_string("inputs/day01.txt").expect("Cannot read inputs/day01.txt");
-    let example = fs::read_to_string("inputs/day01_example.txt")
-        .expect("Cannot read inputs/day01_example.txt");
 
     println!("Part 1: {}", part1(&input));
     println!("Part 2: {}", part2(&input));
@@ -87,37 +85,15 @@ fn main() {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = "\
-    57
-    57
-    55
-    57
-    76
-    78
-    57
-    45
-    43
-    78
-    43
-    76
-    43
-    78
-    57
-    45
-    57
-    76
-    43
-    43
-    76
-    ";
+    const EXAMPLE: &str = include_str!("../../inputs/day01_example.txt");
 
     #[test]
     fn test_part1() {
-        assert_eq!(part1(EXAMPLE), 3);
+        assert_eq!(part1(EXAMPLE), 186276);
     }
 
     #[test]
     fn test_part2() {
-        assert_eq!(part2(EXAMPLE), 3);
+        assert_eq!(part2(EXAMPLE), 193050);
     }
 }
