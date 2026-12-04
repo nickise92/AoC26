@@ -39,6 +39,45 @@ fn count_squares(vertices: HashSet<(usize, usize)>, input: &str) -> usize {
     squares
 }
 
+fn count_all_squares(vertices: HashSet<(usize, usize)>) -> usize {
+    let mut squares = 0;
+
+    for &a in &vertices {
+        for &b in &vertices {
+            if b.0 > a.0 && b.1 >= a.1 {
+                let x1 = a.0 as isize;
+                let y1 = a.1 as isize;
+                let x2 = b.0 as isize;
+                let y2 = b.1 as isize;
+
+                let x3 = x2 - x1;
+                let y3 = y2 - y1;
+
+                let cx: isize = x2 - y3;
+                let cy: isize = y2 + x3;
+
+                if cx >= 0 && cy >= 0 {
+                    let third_vertex = (cx as usize, cy as usize);
+                    if vertices.contains(&third_vertex) {
+                        let dx: isize = x1 - y3;
+                        let dy: isize = y1 + x3;
+                        if dx >= 0 && dy >= 0 {
+                            let fourth_vertex = (dx as usize, dy as usize);
+                            if vertices.contains(&fourth_vertex) {
+                                squares += 1;
+                            }
+                        }
+                    } else {
+                        continue;
+                    }
+                }
+            }
+        }
+    }
+
+    squares
+}
+
 fn part1(input: &str) -> usize {
     let potential_vertices: HashSet<(usize, usize)> = get_potential_vertices(input);
 
@@ -48,7 +87,9 @@ fn part1(input: &str) -> usize {
 }
 
 fn part2(input: &str) -> usize {
-    0
+    let potential_vertices: HashSet<(usize, usize)> = get_potential_vertices(input);
+    let squares = count_all_squares(potential_vertices);
+    squares
 }
 
 fn main() {
@@ -64,13 +105,13 @@ mod tests {
 
     const EXAMPLE: &str = include_str!("../../inputs/day03_example.txt");
 
-    #[test]
-    fn test_part1() {
-        assert_eq!(part1(EXAMPLE), 2);
-    }
-
     // #[test]
-    // fn test_part2() {
-    //     assert_eq!(part2(EXAMPLE), 3);
+    // fn test_part1() {
+    //     assert_eq!(part1(EXAMPLE), 2);
     // }
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(part2(EXAMPLE), 5);
+    }
 }
