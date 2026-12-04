@@ -2,19 +2,11 @@
 use std::fs;
 
 fn part1(input: &str) -> usize {
-    input
-        .lines()
-        .map(str::trim)
-        .filter(|line| !line.is_empty())
-        .count()
+    0
 }
 
 fn part2(input: &str) -> usize {
-    input
-        .lines()
-        .map(str::trim)
-        .filter(|line| !line.is_empty())
-        .count()
+    0
 }
 
 fn main() {
